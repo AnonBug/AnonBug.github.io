@@ -1,0 +1,9 @@
+.DS_Store
+.hugo_build.lock
+/public/
+/resources/
+/dist/
+/node_modules/
+/.vinext/
+/.vite/
+/.wrangler/

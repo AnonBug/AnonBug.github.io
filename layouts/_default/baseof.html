@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+    <link rel="icon" href="{{ "icon.png" | relURL }}" type="image/png" sizes="329x329" />
+    <title>{{ if .IsHome }}{{ site.Title }} · 个人存档{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    {{ with resources.Get "css/styles.css" }}
+      {{ $style := . | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" />
+    {{ end }}
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark{{ if not .IsHome }} wordmark--accent{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}首页">{{ site.Title }}<span>·</span></a>
+        <div class="author-block">
+          <span class="byline">by</span>
+          <a class="github-avatar-link" href="{{ site.Params.githubURL }}" target="_blank" rel="me noreferrer" aria-label="访问 {{ site.Params.githubName }} 的 GitHub 主页">
+            <img class="github-avatar" src="{{ site.Params.githubAvatar }}" alt="{{ site.Params.githubName }} 的 GitHub 头像" width="40" height="40" />
+          </a>
+        </div>
+      </header>
+      {{ block "main" . }}{{ end }}
+    </div>
+  </body>
+</html>

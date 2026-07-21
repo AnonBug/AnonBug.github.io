@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <main class="article">
+    <article>
+      <header class="article-header">
+        <h1>{{ .Title }}</h1>
+        <div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time></div>
+        {{ with .Params.originalURL }}
+          <p class="source-note">首篇试读，原文发表于 <a href="{{ . }}" target="_blank" rel="noreferrer">Windliang 的博客</a>。</p>
+        {{ end }}
+      </header>
+      <div class="prose">{{ .Content }}</div>
+    </article>
+  </main>
+  <a class="wordmark article-home" href="{{ site.Home.RelPermalink }}" aria-label="返回{{ site.Title }}首页">{{ site.Title }}<span>·</span></a>
+{{ end }}

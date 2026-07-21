@@ -1,0 +1,15 @@
+baseURL = '/'
+locale = 'zh-CN'
+title = '留白'
+disableKinds = ['taxonomy', 'term']
+cleanDestinationDir = true
+
+[params]
+description = '关于技术、工作与生活的个人存档。'
+githubURL = 'https://github.com/anonbug'
+githubAvatar = 'https://avatars.githubusercontent.com/u/47171062?v=4'
+githubName = 'AnonBug'
+
+[caches]
+  [caches.images]
+  dir = ':cacheDir/images'

@@ -1,0 +1,11 @@
+<main class="post-list" aria-label="文章列表">
+  {{ range site.RegularPages.ByDate.Reverse }}
+    <a class="post-link" href="{{ .RelPermalink }}">
+      <article class="post-card">
+        <h2>{{ .LinkTitle }}</h2>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      </article>
+    </a>
+  {{ end }}
+</main>
