@@ -1,6 +1,6 @@
 baseURL = '/'
 locale = 'zh-CN'
-title = '留白'
+title = '此地有虫'
 disableKinds = ['taxonomy', 'term']
 cleanDestinationDir = true
 

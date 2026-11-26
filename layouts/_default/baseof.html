@@ -4,7 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
-    <link rel="icon" href="{{ "icon.png" | relURL }}" type="image/png" sizes="329x329" />
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="{{ "icon.png" | relURL }}?v=bug" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180" />
     <title>{{ if .IsHome }}{{ site.Title }} · 个人存档{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
     {{ with resources.Get "css/styles.css" }}
       {{ $style := . | minify | fingerprint }}
@@ -14,7 +16,12 @@
   <body>
     <div class="page-shell">
       <header class="site-header">
-        <a class="wordmark{{ if not .IsHome }} wordmark--accent{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}首页">{{ site.Title }}<span>·</span></a>
+        <a class="wordmark site-brand{{ if not .IsHome }} wordmark--accent{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}首页">
+          <span class="site-logo" style="--logo-image: url('{{ "bug-logo.png" | relURL }}')" aria-hidden="true">
+            <img src="{{ "bug-logo.png" | relURL }}" alt="" width="64" height="38" />
+          </span>
+          <span class="site-name">{{ site.Title }}<span class="wordmark-dot">·</span></span>
+        </a>
         <div class="author-block">
           <span class="byline">by</span>
           <a class="github-avatar-link" href="{{ site.Params.githubURL }}" target="_blank" rel="me noreferrer" aria-label="访问 {{ site.Params.githubName }} 的 GitHub 主页">

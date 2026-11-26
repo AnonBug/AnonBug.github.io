@@ -1,6 +1,12 @@
-# 留白 · Hugo 个人博客
+# 此地有虫 · Hugo 个人博客
 
 一个由 Hugo 编译的静态个人博客，可部署到 GitHub Pages。文章内容统一保存在 `content/posts` 下的 Markdown 文件中，页面结构由 `layouts` 中的模板生成。
+
+## 站点标识
+
+页头使用 `static/bug-logo.png` 中的透明背景虫虫标识，基于提供的原图通过内置 imagegen 工具制作。制作要求：保留虫虫轮廓、触角、半睁眼、微笑与身体分节，将黑色改为玫红色 `#d23669`，去除纸张背景，不添加文字、阴影或装饰。页头通过 CSS 遮罩跟随主题强调色，深色模式下为浅粉色 `#ffa7c4`。
+
+浏览器图标使用同一标识导出的 `static/icon.png`（256 × 256）与 `static/favicon.ico`（16、32、48 px），移动设备书签图标为 `static/apple-touch-icon.png`（180 × 180）。
 
 ## 本地预览
 
