@@ -1,0 +1,7 @@
+# Only the server workflow loads these overrides; Pages keeps hugo.toml.
+baseURL = 'https://halfbvg.com/'
+
+[params.umami]
+websiteID = '507584b8-a10c-490e-acb4-5e2154a10898'
+scriptURL = 'https://stats.halfbvg.com/script.js'
+domains = 'halfbvg.com'
