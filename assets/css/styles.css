@@ -13,7 +13,10 @@ html { color-scheme: light; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 "Noto Serif SC", serif; }
 a { color: inherit; }
 
-.page-shell { width: min(100%, 672px); margin: 0 auto; padding: 48px 20px 80px; }
+.page-shell { width: min(100%, 672px); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; margin: 0 auto; padding: 48px 20px 24px; }
+.site-footer { margin-top: auto; padding-top: 56px; text-align: center; color: var(--muted); font-size: 12px; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 56px; }
 .wordmark { display: inline-block; color: var(--ink); font: 900 24px/32px "Outfit", sans-serif; text-decoration: none; transform: scale(1); transform-origin: center; transition: transform .2s ease-in-out; will-change: transform; }
 .wordmark-dot { color: var(--accent); }
