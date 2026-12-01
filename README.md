@@ -38,3 +38,7 @@ draft: false
 1. 在 GitHub 新建仓库并推送本项目。
 2. 在仓库 **Settings → Pages** 中将 Source 设为 **GitHub Actions**。
 3. 推送到 `main` 后，`.github/workflows/hugo.yml` 会自动安装 Hugo、构建并发布站点。
+
+## 访问统计
+
+GitHub Pages 与 `halfbvg.com` 均使用 [自建 Umami](https://stats.halfbvg.com/)，站点 ID 为 `507584b8-a10c-490e-acb4-5e2154a10898`。Pages 配置在 `hugo.toml`，仅允许 `anonbug.github.io`；服务器由 `hugo.server.toml` 覆盖为 `halfbvg.com`。同一博客的访问按 hostname 区分，数据保存在阿里云上海服务器。脚本尊重 DNT 和 Umami 的浏览器退出设置，本地预览域名不上报。

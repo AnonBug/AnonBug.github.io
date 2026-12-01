@@ -10,6 +10,11 @@ githubURL = 'https://github.com/anonbug'
 githubAvatar = 'https://avatars.githubusercontent.com/u/47171062?v=4'
 githubName = 'AnonBug'
 
+[params.umami]
+websiteID = '507584b8-a10c-490e-acb4-5e2154a10898'
+scriptURL = 'https://stats.halfbvg.com/script.js'
+domains = 'anonbug.github.io'
+
 [caches]
   [caches.images]
   dir = ':cacheDir/images'
