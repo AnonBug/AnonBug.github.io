@@ -1,4 +1,4 @@
-# Only the server workflow loads these overrides; Pages keeps hugo.toml.
+# Server deployment uses the same self-hosted tracker with its own hostname.
 baseURL = 'https://halfbvg.com/'
 
 [params.umami]
