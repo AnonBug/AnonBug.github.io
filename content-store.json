@@ -1,0 +1,9 @@
+{
+  "bucket": "halfbvg-art-assets",
+  "prefix": "blog/",
+  "region": "cn-shanghai",
+  "profile": "halfbvg-assets",
+  "publicBaseURL": "https://assets.halfbvg.com/blog/",
+  "originBaseURL": "https://halfbvg-art-assets.oss-cn-shanghai.aliyuncs.com/blog/",
+  "indexFile": "index.json"
+}

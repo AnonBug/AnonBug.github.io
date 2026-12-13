@@ -17,8 +17,12 @@
         <script defer src="{{ .scriptURL }}" data-website-id="{{ .websiteID }}" data-domains="{{ .domains }}" data-do-not-track="true"></script>
       {{ end }}
     {{ end }}
+    {{ with resources.Get "js/blog.js" }}
+      {{ $script := . | fingerprint }}
+      <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+    {{ end }}
   </head>
-  <body>
+  <body data-content-base="{{ site.Params.contentBaseURL }}" data-read-url="{{ "read/" | relURL }}" data-site-title="{{ site.Title }}">
     <div class="page-shell">
       <header class="site-header">
         <a class="wordmark site-brand{{ if not .IsHome }} wordmark--accent{{ end }}" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}首页">

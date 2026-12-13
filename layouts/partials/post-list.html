@@ -1,5 +1,6 @@
-<main class="post-list" aria-label="文章列表">
-  {{ range site.RegularPages.ByDate.Reverse }}
+{{ partial "content-status.html" . }}
+<main class="post-list" aria-label="文章列表" data-content-view="list">
+  {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
     <a class="post-link" href="{{ .RelPermalink }}">
       <article class="post-card">
         <h2>{{ .LinkTitle }}</h2>

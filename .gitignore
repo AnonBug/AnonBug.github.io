@@ -7,3 +7,6 @@
 /.vinext/
 /.vite/
 /.wrangler/
+/.content-build/
+/assets/js/blog.js
+/ossutil_output/

@@ -1,0 +1,15 @@
+{{ define "main" }}
+  {{ partial "content-status.html" . }}
+  <main class="article" data-content-view="article" hidden>
+    <article>
+      <header class="article-header">
+        <h1></h1>
+        <div class="article-meta"></div>
+        <p class="source-note" hidden></p>
+      </header>
+      <div class="prose"></div>
+    </article>
+  </main>
+  <noscript><p>请启用 JavaScript 以阅读文章。</p></noscript>
+  <a class="wordmark article-home" href="{{ site.Home.RelPermalink }}" aria-label="返回{{ site.Title }}首页">{{ site.Title }}<span class="wordmark-dot">·</span></a>
+{{ end }}

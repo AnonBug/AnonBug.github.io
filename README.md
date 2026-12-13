@@ -1,6 +1,6 @@
 # 此地有虫 · Hugo 个人博客
 
-一个由 Hugo 编译的静态个人博客，可部署到 GitHub Pages。文章内容统一保存在 `content/posts` 下的 Markdown 文件中，页面结构由 `layouts` 中的模板生成。
+博客页面由 Hugo 生成，文章从阿里云 OSS 读取 Markdown。网站发布一次读取功能后，新增、修改或撤下文章只需更新 OSS，不需要重新发布网站代码。本地 `content/posts` 保留 Markdown 编辑源及图片，也用于生成原有文章地址的静态回退页面。
 
 ## 站点标识
 
@@ -10,28 +10,66 @@
 
 ## 本地预览
 
-先安装 Hugo，然后运行：
+先安装 Hugo 和 Node.js，再运行：
 
 ```bash
+npm ci
+npm run build:client
 hugo server
 ```
 
-默认访问 `http://localhost:1313/`。修改 Markdown 或模板后，页面会自动刷新。
+默认访问 `http://localhost:1313/`。页面使用 OSS 中已发布的文章；只修改本地 Markdown 不会直接改变线上内容。修改读取器代码后重新执行 `npm run build:client`。需要只查看本地文章时，可在浏览器禁用 JavaScript 后查看原有 `/posts/.../` 页面。
 
 ## 新增文章
 
-在 `content/posts` 新建 Markdown 文件，并填写 front matter：
+在 `content/posts/my-new-post/index.md` 新建 Markdown 文件，配图放在同一目录，并填写 front matter：
 
 ```yaml
 ---
 title: "文章标题"
 date: 2026-07-21T12:00:00+08:00
+slug: "my-new-post"
 description: "显示在首页的副标题。"
 draft: false
 ---
 ```
 
-正文直接使用 Markdown 编写。首页会自动按发布日期倒序生成文章列表。
+正文直接使用 Markdown 编写，图片使用 `![](001.jpg)` 这样的相对路径。`slug` 是稳定的文章编号，使用小写英文、数字与短横线；`date` 保留真实发表时间及 `+08:00` 时区。
+
+登录本机的阿里云 CLI 后发布这一篇：
+
+```bash
+npm run publish:content -- content/posts/my-new-post/index.md
+```
+
+命令自动上传 `.md` 和图片、合并线上文章目录，并逐项读回校验。刷新博客即可看到更新，无需 git push、Hugo 构建或网站部署。编辑已有文章后运行同一命令即可更新；将 `draft: true` 后运行该命令，会从线上目录撤下该文，但保留历史文件供恢复。未出现在本次命令中的线上文章会保留。
+
+不传文件路径时，会发布本地全部文章；只准备本地结果而不上传时，用 `npm run prepare:content`。准备文件与发布记录位于已忽略的 `.content-build/`。上传账号使用本机 Aliyun CLI 的 `halfbvg-assets` profile，凭据不进入仓库或浏览器。生产配置见 `content-store.json`。
+
+## OSS 内容目录
+
+Bucket 为 `halfbvg-art-assets`，独立前缀为 `blog/`，公开访问地址为 `https://assets.halfbvg.com/blog/`：
+
+```text
+blog/
+├── index.json                         # 当前文章目录，不长期缓存
+├── posts/<slug>/<内容版本>/index.md    # 原始 Markdown，包含 YAML 文件头
+├── posts/<slug>/<内容版本>/cover.jpg
+├── posts/<slug>/<内容版本>/001.jpg
+└── history/<发布版本>.json             # 文章目录历史与回滚依据
+```
+
+先上传、校验文章及图片，最后更新 `index.json`。文章版本目录不可变，修改文章会生成新路径，避免旧缓存。发布前后会检查远程目录基线，但它不是分布式锁：同一时刻只运行一个发布命令。回滚时使用 `.content-build/<版本>/previous-index.json`，先核对它对应的历史资源仍存在，再恢复目录；不删除文章历史。
+
+文章阅读地址为 `/read/?id=<slug>`，无需为每篇新文章创建网页。旧 `/posts/<slug>/` 地址继续可用，并会读取最新 OSS 版本。新增文章依赖浏览器 JavaScript；静态 RSS、sitemap 及无 JavaScript 回退页面仍在网站构建时更新，单独发布 OSS 内容不会自动重建它们。
+
+## 公众号旧文
+
+「知秋伊叶」的 29 篇旧文直接加入博客首页，与其他文章按原始发表时间倒序排列，不设独立旧文列表。文章在 `content/posts/<日期>-<slug>/index.md` 中按 Hugo page bundle 保存，沿用原始发表时间、标题、署名和摘要；原栏目保存在 front matter。公众号来源以纯文字标注，博客不保留微信原文链接。
+
+29 张封面与 6 张正文配图保存在对应文章目录，正文引用同目录图片，阅读时不依赖微信图片外链。封面随文章归档，不自动插入原本没有封面的正文。`wechat` 字段中的阅读、点赞和留言数为 2026-12-13 的归档快照，空值表示原归档未提供，不作为博客的实时统计展示。
+
+《【低仿文章】二零六一》（2016-11-04 23:50）未取得正文，仅保留这条迁移记录，没有生成空文章。
 
 ## 发布到 GitHub Pages
 

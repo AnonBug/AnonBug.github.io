@@ -28,6 +28,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Test and build article reader
+        run: |
+          npm ci
+          npm test
+          npm run build:client
       - name: Install Hugo 0.164.0
         env:
           HUGO_VERSION: 0.164.0

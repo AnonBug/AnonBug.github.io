@@ -1,12 +1,11 @@
 {{ define "main" }}
-  <main class="article">
+  {{ partial "content-status.html" . }}
+  <main class="article" data-content-view="article" data-post-id="{{ .Params.slug | default .File.ContentBaseName }}">
     <article>
       <header class="article-header">
         <h1>{{ .Title }}</h1>
-        <div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time></div>
-        {{ with .Params.originalURL }}
-          <p class="source-note">首篇试读，原文发表于 <a href="{{ . }}" target="_blank" rel="noreferrer">Windliang 的博客</a>。</p>
-        {{ end }}
+        <div class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>{{ with .Params.author }}<span class="source-author"> · 原署名：{{ . }}</span>{{ end }}</div>
+        <p class="source-note"{{ if not .Params.sourceName }} hidden{{ end }}>{{ with .Params.sourceName }}{{ if $.Params.archived }}旧文归档。{{ end }}原发表于{{ . }}。{{ end }}</p>
       </header>
       <div class="prose">{{ .Content }}</div>
     </article>

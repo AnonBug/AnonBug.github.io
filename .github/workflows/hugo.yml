@@ -34,6 +34,12 @@ jobs:
         id: pages
         uses: actions/configure-pages@v6
 
+      - name: Build article reader
+        run: |
+          npm ci
+          npm test
+          npm run build:client
+
       - name: Install Hugo
         run: |
           mkdir -p "${HOME}/.local/hugo"
