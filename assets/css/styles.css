@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Outfit:wght@500;700;800;900&display=swap");
 
 :root {
+  color-scheme: light;
   --paper: #ffffff;
   --ink: #222222;
   --muted: #4b5563;
@@ -8,8 +9,17 @@
   --line: #e5e7eb;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171717;
+  --ink: #f3f4f6;
+  --muted: #d1d5db;
+  --accent: #ffa7c4;
+  --line: #3f3f46;
+}
+
 * { box-sizing: border-box; }
-html { color-scheme: light; }
+html { background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 "Noto Serif SC", serif; }
 a { color: inherit; }
 
@@ -31,7 +41,14 @@ a { color: inherit; }
 .wordmark--accent, .article-home { color: var(--accent); }
 .wordmark:hover { transform: scale(1.02); }
 .wordmark:active { transform: scale(1); }
+.header-actions { display: flex; flex-shrink: 0; align-items: center; gap: 14px; }
 .author-block { display: flex; flex-shrink: 0; align-items: center; gap: 10px; }
+.theme-toggle { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.theme-icon--sun, :root[data-theme="dark"] .theme-icon--moon { display: none; }
+:root[data-theme="dark"] .theme-icon--sun { display: block; }
 .byline { color: var(--ink); font-size: 20px; font-style: italic; line-height: 1; }
 .github-avatar-link { display: block; width: 40px; height: 40px; border-radius: 50%; transform: scale(1); transition: transform .2s ease-in-out; will-change: transform; }
 .github-avatar-link:hover { transform: scale(1.05); }
@@ -81,13 +98,13 @@ a { color: inherit; }
   .site-brand { gap: 8px; font-size: 22px; }
   .site-logo { width: 52px; height: 32px; }
   .author-block { gap: 6px; }
+  .header-actions { gap: 10px; }
   .byline { font-size: 16px; }
   .github-avatar-link, .github-avatar { width: 32px; height: 32px; }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #171717; --ink: #f3f4f6; --muted: #d1d5db; --accent: #ffa7c4; --line: #3f3f46; }
-  html { color-scheme: dark; }
+  :root:not([data-theme]) { color-scheme: dark; --paper: #171717; --ink: #f3f4f6; --muted: #d1d5db; --accent: #ffa7c4; --line: #3f3f46; }
 }
 
 @media (prefers-reduced-motion: reduce) {

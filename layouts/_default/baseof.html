@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    {{ with resources.Get "js/theme.js" | minify }}
+      <script>{{ .Content | safeJS }}</script>
+    {{ end }}
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
     <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="{{ "icon.png" | relURL }}?v=bug" type="image/png" sizes="256x256" />
@@ -31,11 +35,17 @@
           </span>
           <span class="site-name">{{ site.Title }}<span class="wordmark-dot">·</span></span>
         </a>
-        <div class="author-block">
-          <span class="byline">by</span>
-          <a class="github-avatar-link" href="{{ site.Params.githubURL }}" target="_blank" rel="me noreferrer" aria-label="访问 {{ site.Params.githubName }} 的 GitHub 主页">
-            <img class="github-avatar" src="{{ site.Params.githubAvatar }}" alt="{{ site.Params.githubName }} 的 GitHub 头像" width="40" height="40" />
-          </a>
+        <div class="header-actions">
+          <div class="author-block">
+            <span class="byline">by</span>
+            <a class="github-avatar-link" href="{{ site.Params.githubURL }}" target="_blank" rel="me noreferrer" aria-label="访问 {{ site.Params.githubName }} 的 GitHub 主页">
+              <img class="github-avatar" src="{{ site.Params.githubAvatar }}" alt="{{ site.Params.githubName }} 的 GitHub 头像" width="40" height="40" />
+            </a>
+          </div>
+          <button class="theme-toggle" data-theme-toggle type="button" aria-label="暗夜模式" aria-pressed="false" title="切换到暗夜模式" hidden>
+            <svg class="theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+            <svg class="theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+          </button>
         </div>
       </header>
       {{ block "main" . }}{{ end }}
