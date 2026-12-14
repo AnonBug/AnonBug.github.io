@@ -27,7 +27,7 @@ O: open to experience 拥抱各种经历，区别于那些相对封闭的人。
 C: conscientiousness 有意识的，区别于那些对生活缺乏热情的人（lackadaisical）
 E: extroversion 外向型，区别于内向型人（introvert）
 A: agreeable 讨好型，区别于常与人唱反调的人
-N：neurotic individials 神经质的人，区别于情绪稳定的人
+N：neurotic individuals 神经质的人，区别于情绪稳定的人
 
 开放与有意识很大程度上决定了是否能够拥有成功的人生。开放型人通过大胆获取成功，有时会特立独行。有意识的人通过自制力获得成功，也通过坚毅、热情。
 

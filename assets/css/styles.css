@@ -56,12 +56,15 @@ a { color: inherit; }
 .github-avatar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .github-avatar { display: block; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 
+.post-year-group + .post-year-group { margin-top: 28px; }
+.year-divider { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; color: var(--muted); font: 500 13px/1.5 "Outfit", sans-serif; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.year-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .post-link { display: block; padding: 16px 0; color: var(--ink); text-decoration: none; transform: scale(1); transform-origin: center; transition: transform .2s ease-in-out; will-change: transform; }
 .post-link:hover { transform: scale(1.005); }
 .post-link:active { transform: scale(1); }
 .post-link:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
 .post-card { margin: 0; padding: 0; }
-.post-card h2 { margin: 0 0 8px; color: var(--accent); font: 900 28px/28px "Outfit", "Noto Serif SC", sans-serif; letter-spacing: -.02em; }
+.post-card h3 { margin: 0 0 8px; color: var(--accent); font: 900 28px/28px "Outfit", "Noto Serif SC", sans-serif; letter-spacing: -.02em; }
 .post-card time { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .post-card p { margin: 4px 0 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
 
@@ -87,7 +90,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .page-shell { padding-top: 32px; padding-bottom: 56px; }
   .site-header { margin-bottom: 42px; }
-  .post-card h2 { font-size: 26px; line-height: 28px; }
+  .post-card h3 { font-size: 26px; line-height: 28px; }
   .article-header h1 { font-size: 36px; line-height: 40px; }
   .prose { margin-top: 40px; font-size: 16px; }
   .prose h2 { font-size: 28px; }

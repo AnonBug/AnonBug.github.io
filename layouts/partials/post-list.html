@@ -1,12 +1,17 @@
 {{ partial "content-status.html" . }}
 <main class="post-list" aria-label="文章列表" data-content-view="list">
-  {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-    <a class="post-link" href="{{ .RelPermalink }}">
-      <article class="post-card">
-        <h2>{{ .LinkTitle }}</h2>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
-        {{ with .Description }}<p>{{ . }}</p>{{ end }}
-      </article>
-    </a>
+  {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+    <section class="post-year-group" aria-labelledby="year-{{ .Key }}">
+      <h2 class="year-divider" id="year-{{ .Key }}">{{ .Key }}</h2>
+      {{ range .Pages.ByDate.Reverse }}
+        <a class="post-link" href="{{ .RelPermalink }}">
+          <article class="post-card">
+            <h3>{{ .LinkTitle }}</h3>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          </article>
+        </a>
+      {{ end }}
+    </section>
   {{ end }}
 </main>

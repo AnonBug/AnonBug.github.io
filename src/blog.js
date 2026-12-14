@@ -7,6 +7,7 @@ if (root) {
   const status = document.querySelector('[data-content-status]');
   const retry = document.querySelector('[data-content-retry]');
   const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Shanghai' });
+  const yearFormat = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' });
   let busy = false;
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -30,17 +31,29 @@ if (root) {
       const posts = validateIndex(await response.json());
       if (root.dataset.contentView === 'list') {
         const fragment = document.createDocumentFragment();
+        let currentYear;
+        let group;
         for (const post of posts) {
+          const year = yearFormat.format(new Date(post.date));
+          if (year !== currentYear) {
+            group = element('section', 'post-year-group');
+            const heading = element('h2', 'year-divider', year);
+            heading.id = `year-${year}`;
+            group.setAttribute('aria-labelledby', heading.id);
+            group.append(heading);
+            fragment.append(group);
+            currentYear = year;
+          }
           const a = element('a', 'post-link');
           a.href = articleLink(post.id);
           const card = element('article', 'post-card');
-          card.append(element('h2', '', post.title));
+          card.append(element('h3', '', post.title));
           const time = element('time', '', dateFormat.format(new Date(post.date)));
           time.dateTime = post.date;
           card.append(time);
           if (post.description) card.append(element('p', '', post.description));
           a.append(card);
-          fragment.append(a);
+          group.append(a);
         }
         root.replaceChildren(fragment);
         status.textContent = posts.length ? '' : '还没有文章。';
